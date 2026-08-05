@@ -43,7 +43,7 @@ def ai_move(board, ai_symbol, player_symbol):
         if board[i].isdigit():
             board_copy=board.copy()
             board_copy[i]=ai_symbol
-            if check_win(board_copy. ai_symbol):
+            if check_win(board_copy, ai_symbol):
                 board[i]=ai_symbol
                 return
     for i in range(9):
@@ -51,7 +51,7 @@ def ai_move(board, ai_symbol, player_symbol):
             board[i].isdigit()
             board_copy=board.copy()
             board_copy[i]=player_symbol
-            if check_win(board_copy. ai_symbol):
+            if check_win(board_copy, player_symbol):
                 board[i]=ai_symbol
                 return
     
@@ -61,17 +61,17 @@ def ai_move(board, ai_symbol, player_symbol):
 
 def check_win(board, symbol):
     win_conditions=[
-        (0,1,2),(3,4,5),(6,7,8)
-        (0,3,6),(1,4,7),(2,5,8)
-        (0,4,8,),(2,4,6)
+        (0,1,2),(3,4,5),(6,7,8),
+        (0,3,6),(1,4,7),(2,5,8),
+        (0,4,8),(2,4,6)
     ]
     for cond in win_conditions:
         if board[cond[0]]==board[cond[1]]==board[cond[2]]==symbol:
             return True
-        return False
+    return False
 
 def check_full(board):
-    return all(not spot.indigit() for spot in board)
+    return all(not spot.isdigit() for spot in board)
 
 def tic_tac_toe():
     print("Welcom to Tic-Tac-Toe!")
